@@ -71,6 +71,8 @@ jobs:
         run: |
           sudo apt-get install -y lftp
 
+      # The host requires FTP over TLS. Only the certificate's hostname check is
+      # turned off; the certificate must still be trusted and unexpired.
       - name: Deploy via FTP
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -78,7 +80,10 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           lftp <<EOF
-          set ftp:ssl-allow no
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set ssl:verify-certificate yes
+          set ssl:check-hostname no
           open "$FTP_SERVER"
           user "$FTP_USERNAME" "$FTP_PASSWORD"
           mirror -R --verbose --parallel=10 ./site/ .
