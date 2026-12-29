@@ -32,6 +32,11 @@
              */
             MST_LINK_FORMAT = 'https://teams.microsoft.com/share?href={0}&assignTitle={1}&msgText={2}',
 
+            /**
+             * Docs: https://developers.viber.com/docs/tools/share-button/
+             */
+            VB_LINK_FORMAT = 'viber://forward?text={0}',
+
             MAIL_LINK_FORMAT = 'mailto:?subject={0}&body={1}',
 
             FB_CLASS_NAME = 'fb',
@@ -49,6 +54,7 @@
             HN_CLASS_NAME = 'hn',
             XI_CLASS_NAME = 'xi',
             MST_CLASS_NAME = 'mst',
+            VB_CLASS_NAME = 'vb',
             MAIL_CLASS_NAME = 'mail',
             PRINT_CLASS_NAME = 'print',
             COPY_CLASS_NAME = 'copy',
@@ -394,6 +400,23 @@
                         desc,
                     ]),
                     titleDef);
+                break;
+
+            case VB_CLASS_NAME:
+                // Viber trims messages to 200 characters. Leave room for the URL.
+                var available = 200 - urlDef.length - 1,
+                    viberTitle = /\S/.test(titleDef) ? titleDef : '';
+                text = viberTitle;
+                if (/\S/.test(descDef)) {
+                    text = text ? mergeForTitle([text, descDef]) : descDef;
+                }
+                if (text.length > available) {
+                    text = viberTitle;
+                }
+                if (text && text.length <= available) {
+                    url = encode(text + ' ' + urlDef);
+                }
+                w.location.href = stringFormat(VB_LINK_FORMAT, [url]);
                 break;
 
             case MAIL_CLASS_NAME:
