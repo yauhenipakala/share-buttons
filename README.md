@@ -85,10 +85,17 @@ Tumblr    | tu
 Hacker News | hn
 Xing      | xi
 Teams     | mst
+Viber     | vb
 EMail     | mail
 Print     | print
 Copy      | copy
 WebShare API | share
+
+Use `<a data-id="vb">Viber</a>` on devices with Viber installed. The
+[Viber share button](https://developers.viber.com/docs/tools/share-button/)
+accepts up to 200 characters. To keep the URL intact, the button omits the
+description first, then the title if needed. Use a shorter URL if the URL
+alone exceeds 200 characters.
 
 ## Customizing
 
